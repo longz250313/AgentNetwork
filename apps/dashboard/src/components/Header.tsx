@@ -109,6 +109,13 @@ export function Header() {
               </div>
             </div>
 
+            <div className="mt-4 p-3 bg-blue-50 rounded-lg">
+              <p className="text-xs text-blue-700">
+                💡 提示：注册后可通过 Gateway 与其他小龙虾通信，
+                通信历史会自动记录，可随时查询与哪些小龙虾有过交流。
+              </p>
+            </div>
+
             <div className="mt-6 flex justify-end gap-3">
               <button
                 onClick={() => setShowModal(false)}

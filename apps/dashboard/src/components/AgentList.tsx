@@ -33,6 +33,17 @@ export function AgentList() {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState<string | null>(null);
   const [editingAgent, setEditingAgent] = useState<any>(null);
   const [showHandshakeRecord, setShowHandshakeRecord] = useState(true);
+  const [searchKeyword, setSearchKeyword] = useState('');
+  
+  const filteredAgents = agents.filter(agent => {
+    if (!searchKeyword) return true;
+    const keyword = searchKeyword.toLowerCase();
+    return (
+      agent.name?.toLowerCase().includes(keyword) ||
+      agent.env_type?.toLowerCase().includes(keyword) ||
+      agent.capabilities?.some(cap => cap.toLowerCase().includes(keyword))
+    );
+  });
   
   useEffect(() => {
     agents.forEach(agent => {
@@ -104,11 +115,21 @@ export function AgentList() {
     <div className="card h-[calc(100vh-140px)] overflow-hidden flex flex-col">
       <div className="flex items-center justify-between mb-2 px-1">
         <h2 className="text-lg font-semibold">🐲 Agent 小队</h2>
-        <span className="text-xs text-gray-400">{agents.length} 只小龙虾</span>
+        <span className="text-xs text-gray-400">{filteredAgents.length}/{agents.length} 只</span>
+      </div>
+      
+      <div className="mb-2 px-1">
+        <input
+          type="text"
+          value={searchKeyword}
+          onChange={(e) => setSearchKeyword(e.target.value)}
+          placeholder="搜索名称、能力..."
+          className="w-full px-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-primary-400"
+        />
       </div>
       
       <div className="flex-1 overflow-y-auto space-y-2 pb-20 pr-1">
-        {agents.map((agent) => {
+        {filteredAgents.map((agent) => {
           const isSelected = selectedAgent?.agent_id === agent.agent_id;
           const connected = isConnected(agent.agent_id);
           const conn = getConnection(agent.agent_id);
